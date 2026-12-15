@@ -1,0 +1,8 @@
+GitHub-Upload:
+1. ZIP auf dem iPhone in der Dateien-App entpacken.
+2. Im neuen GitHub-Repository vorhandene README.md kann bleiben; die Dateien aus dem entpackten Ordner hinzufügen.
+3. Add file → Upload files. Ordner und Unterordner möglichst vollständig auswählen. Wenn iOS die Mehrfachauswahl nicht zulässt, Ordner/Dateien in mehreren Uploads hinzufügen.
+4. Commit changes.
+5. Settings → Pages → Deploy from a branch → main → /(root) → Save.
+6. Die veröffentlichte Pages-Adresse über Safari öffnen und zum Home-Bildschirm hinzufügen.
+Hinweis: Die GitHub-Weboberfläche auf dem iPhone kann beim Hochladen von Ordnern eingeschränkt sein. Falls nötig, einzelne Dateien/Ordner nacheinander hochladen.

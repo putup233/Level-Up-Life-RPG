@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d1b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Level Up Life">
+  <title>Level Up Life</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-512.png">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">YOUR REAL LIFE. YOUR ADVENTURE.</p>
+        <h1>LEVEL UP LIFE</h1>
+      </div>
+      <div class="currency"><span>◆</span><strong id="gold-value">0</strong><small>GOLD</small></div>
+    </header>
+
+    <main>
+      <section class="page active" id="page-home" data-page="home">
+        <section class="hero panel">
+          <div class="avatar-placeholder"><span>LEVEL</span><strong id="level-value">1</strong><small>YOUR CHARACTER</small></div>
+          <div class="hero-copy">
+            <p class="eyebrow">DEIN WEG BEGINNT JETZT</p>
+            <h2>Werde stärker. Schritt für Schritt.</h2>
+            <p>Dein echtes Training ist die Grundlage deines Abenteuers.</p>
+            <div class="xp-meta"><span>Erfahrung</span><span id="xp-label">0 / 100 XP</span></div>
+            <div class="progress"><div id="xp-progress"></div></div>
+          </div>
+        </section>
+
+        <div class="section-title"><h2>Dein Status</h2><span class="tag">FITNESS FIRST</span></div>
+        <section class="stats-grid">
+          <article class="stat panel"><span>💪</span><small>Stärke</small><strong id="stat-strength">10</strong></article>
+          <article class="stat panel"><span>🏃</span><small>Ausdauer</small><strong id="stat-stamina">10</strong></article>
+          <article class="stat panel"><span>❤️</span><small>Vitalität</small><strong id="stat-vitality">10</strong></article>
+          <article class="stat panel"><span>🧠</span><small>Geist</small><strong id="stat-mind">10</strong></article>
+        </section>
+
+        <section class="panel mentor">
+          <p class="eyebrow">DEIN MENTOR</p><h2>Merlin</h2>
+          <p id="mentor-message">„Wahre Stärke entsteht durch Beständigkeit, Erholung und den Willen, weiterzumachen.“</p>
+        </section>
+        <section class="panel">
+          <div class="section-title"><h2>Heutiger Fokus</h2></div>
+          <p id="today-summary" class="muted">Trage deine erste Aktivität ein und beginne deinen Weg.</p>
+          <button class="primary" data-go="fitness">Fitnessbereich öffnen</button>
+        </section>
+      </section>
+
+      <section class="page" id="page-fitness" data-page="fitness">
+        <div class="page-heading"><p class="eyebrow">DEIN ECHTES LEBEN</p><h2>Fitness</h2><p class="muted">Plane frei, trainiere sinnvoll und gönn dir Erholung.</p></div>
+        <section class="panel">
+          <h3>Dein Wochenziel</h3>
+          <label for="training-days">Geplante Trainingstage pro Woche</label>
+          <select id="training-days">
+            <option value="1">1 Tag</option><option value="2">2 Tage</option><option value="3" selected>3 Tage</option>
+            <option value="4">4 Tage</option><option value="5">5 Tage</option><option value="6">6 Tage</option><option value="7">7 Tage</option>
+          </select>
+          <p class="hint">Du kannst dein Ziel jederzeit ändern. Ruhetage sind ein wichtiger Teil des Trainings und werden nicht bestraft.</p>
+          <button class="primary" id="save-training-goal">Wochenziel speichern</button>
+        </section>
+        <section class="panel">
+          <h3>Training protokollieren</h3>
+          <label for="workout-name">Training / Muskelgruppe</label><input id="workout-name" placeholder="z. B. Brust und Trizeps">
+          <div class="two-col">
+            <div><label for="workout-minutes">Dauer (Minuten)</label><input id="workout-minutes" type="number" min="1" inputmode="numeric" placeholder="60"></div>
+            <div><label for="workout-date">Datum</label><input id="workout-date" type="date"></div>
+          </div>
+          <label for="workout-notes">Notizen (optional)</label><textarea id="workout-notes" rows="3" placeholder="Übungen, Sätze, Wiederholungen ..."></textarea>
+          <button class="primary" id="save-workout">Training speichern</button>
+        </section>
+        <section class="panel">
+          <h3>Schlaf eintragen</h3>
+          <div class="two-col">
+            <div><label for="sleep-hours">Schlafdauer (Stunden)</label><input id="sleep-hours" type="number" min="0" max="24" step="0.5" inputmode="decimal" placeholder="8"></div>
+            <div><label for="sleep-date">Datum</label><input id="sleep-date" type="date"></div>
+          </div>
+          <button class="secondary" id="save-sleep">Schlaf speichern</button>
+        </section>
+        <section class="panel">
+          <h3>Schritte eintragen</h3>
+          <label for="steps-count">Heutige Schritte</label><input id="steps-count" type="number" min="0" inputmode="numeric" placeholder="7500">
+          <button class="secondary" id="save-steps">Schritte speichern</button>
+        </section>
+        <section class="panel">
+          <h3>Körpergewicht dokumentieren</h3>
+          <label for="weight-value">Gewicht (kg)</label><input id="weight-value" type="number" min="0" step="0.1" inputmode="decimal" placeholder="z. B. 85.5">
+          <button class="secondary" id="save-weight">Gewicht speichern</button>
+          <p class="hint">Gewicht allein bewertet deinen Fortschritt nicht. Kraft, Ausdauer, Wohlbefinden und Muskelentwicklung zählen ebenfalls.</p>
+        </section>
+        <section class="panel"><h3>Letzte Aktivitäten</h3><div id="activity-list" class="activity-list"><p class="muted">Noch keine Einträge.</p></div></section>
+      </section>
+
+      <section class="page" id="page-nutrition" data-page="nutrition">
+        <div class="page-heading"><p class="eyebrow">KRAFT DURCH BALANCE</p><h2>Ernährung</h2></div>
+        <section class="panel"><h3>Ernährungsbereich</h3><p class="muted">Hier ergänzen wir als Nächstes Lebensmittel, Mahlzeiten, Kalorien, Makros und Wassertracking.</p><div class="feature-placeholder">ERNÄHRUNGSMODUL – NÄCHSTER AUSBAUSCHRITT</div></section>
+      </section>
+
+      <section class="page" id="page-world" data-page="world">
+        <div class="page-heading"><p class="eyebrow">DEINE FANTASIEWELT</p><h2>Welt</h2></div>
+        <section class="panel"><div class="world-placeholder"><span>✧</span><strong>DEINE WELT WIRD ERSCHAFFEN</strong><small>3D-Welt und Erkundung folgen in einer späteren Ausbaustufe.</small></div><p class="muted">Die Spielwelt unterstützt deinen Fitnessweg – sie ersetzt ihn nicht.</p></section>
+      </section>
+
+      <section class="page" id="page-profile" data-page="profile">
+        <div class="page-heading"><p class="eyebrow">DEIN FORTSCHRITT</p><h2>Profil</h2></div>
+        <section class="panel"><h3>Charakter</h3><p>Level <strong id="profile-level">1</strong></p><p>Gesammelte Erfahrung: <strong id="profile-xp">0 XP</strong></p><p>Gold: <strong id="profile-gold">0</strong></p></section>
+        <section class="panel"><h3>Deine Daten</h3><p class="hint">Deine Einträge werden lokal in diesem Browser auf deinem Gerät gespeichert. Sie werden nicht an GitHub übertragen.</p><button class="secondary" id="export-data">Daten-Backup exportieren</button><label class="file-label" for="import-data">Backup wiederherstellen</label><input id="import-data" type="file" accept="application/json"></section>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Hauptnavigation">
+      <button class="nav-button active" data-page="home"><span>⌂</span><small>Start</small></button>
+      <button class="nav-button" data-page="fitness"><span>✦</span><small>Fitness</small></button>
+      <button class="nav-button" data-page="nutrition"><span>♡</span><small>Essen</small></button>
+      <button class="nav-button" data-page="world"><span>⚔</span><small>Welt</small></button>
+      <button class="nav-button" data-page="profile"><span>♙</span><small>Profil</small></button>
+    </nav>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
